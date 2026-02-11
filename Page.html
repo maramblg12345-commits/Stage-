@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  SFM Technologies</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* SFM Technologies Brand Colors */
+            --primary: #1E3A8A;
+            --primary-light: #3B82F6;
+            --secondary: #FF6B35;
+            --secondary-light: #FF8C61;
+            --dark-bg: #0F172A;
+            --card-bg: #1E293B;
+            --accent: #60A5FA;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --text-light: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border: #334155;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(59, 130, 246, 0.03) 2px, rgba(59, 130, 246, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(59, 130, 246, 0.03) 2px, rgba(59, 130, 246, 0.03) 4px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        /* Page visibility */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .sfm-logo {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .project-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .login-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 16px;
+            font-family: 'Courier Prime', monospace;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Header */
+        .dashboard-header {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-left h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .btn-logout {
+            padding: 10px 20px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--danger);
+            border-radius: 6px;
+            color: var(--danger);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        /* Monitoring Page */
+        .controls-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .control-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .control-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .control-label {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 16px;
+            font-family: 'Rajdhani', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        /* WiFi Selection Card */
+        .wifi-section {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wifi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .wifi-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .wifi-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .wifi-card.selected {
+            border-color: var(--secondary);
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        .wifi-card.connected {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .wifi-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .wifi-icon {
+            font-size: 32px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .wifi-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .wifi-info p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .wifi-signal {
+            display: flex;
+            gap: 3px;
+            margin-top: 10px;
+        }
+        
+        .signal-bar {
+            width: 8px;
+            height: 20px;
+            background: var(--border);
+            border-radius: 2px;
+        }
+        
+        .signal-bar.active {
+            background: linear-gradient(180deg, var(--success), var(--accent));
+        }
+        
+        .wifi-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .wifi-status.connected {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .wifi-status.available {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        
+        .wifi-password {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .wifi-password input {
+            width: 100%;
+            padding: 10px 15px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .wifi-password input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        
+        .btn-connect {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .sensors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .sensor-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .sensor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+        
+        .sensor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.2);
+        }
+        
+        .sensor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .sensor-name {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .sensor-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+        
+        .sensor-value {
+            font-size: 48px;
+            font-weight: 700;
+            font-family: 'Courier Prime', monospace;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .sensor-unit {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .sensor-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--dark-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .sensor-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .sensor-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .timestamp {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .timestamp-label {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .timestamp-value {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Courier Prime', monospace;
+            color: var(--accent);
+        }
+        
+        /* Commands Page */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .command-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .command-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.2);
+        }
+        
+        .command-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            transition: all 0.3s ease;
+        }
+        
+        .command-card:hover .command-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .command-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .command-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-command {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-command:hover {
+            background: var(--accent);
+            color: var(--dark-bg);
+        }
+        
+        .btn-command.danger {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .btn-command.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Controls Page */
+        .controls-section {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--dark-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .control-item:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .control-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .control-info p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--border);
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        
+        .slider-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .slider-input {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            background: var(--dark-bg);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        
+        .slider-input::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+        
+        .slider-value {
+            min-width: 60px;
+            text-align: right;
+            font-weight: 700;
+            font-family: 'Courier Prime', monospace;
+            color: var(--accent);
+        }
+        
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .config-item {
+            background: var(--dark-bg);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .config-item label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .config-item input,
+        .config-item select {
+            width: 100%;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .sensors-grid,
+            .commands-grid,
+            .controls-row,
+            .wifi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Login -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-box">
+                    <div class="login-header">
+                        <div class="sfm-logo">SFM Technologies</div>
+                        <div class="project-badge">IoT Industrial System</div>
+                        <h1></h1>
+                        <p>Système de Monitoring Industriel</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Nom d'utilisateur</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="username" placeholder="admin" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Mot de passe</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Se Connecter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pages 2-4: Dashboard -->
+        <div id="dashboardPages" class="page">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="header-left">
+                    <h2>SFM IoT Monitoring System</h2>
+                    <p>Interface de supervision RS-485 Modbus RTU</p>
+                </div>
+                <div class="header-right">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span>Système Opérationnel</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showDashboardPage('monitoring')">📊 Débitmètres</button>
+                <button class="nav-tab" onclick="showDashboardPage('wifi')">📡 WiFi</button>
+                <button class="nav-tab" onclick="showDashboardPage('commands')">⚙️ Commandes</button>
+                <button class="nav-tab" onclick="showDashboardPage('controls')">🎛️ Contrôles</button>
+            </div>
+
+            <!-- Page 2: Monitoring -->
+            <div id="monitoringPage" class="dashboard-page active">
+                <!-- Controls Row -->
+                <div class="controls-row">
+                    <div class="control-card">
+                        <div class="control-label">Étage</div>
+                        <select id="floorSelect" onchange="updateFloor()">
+                            <option value="1">Étage 1</option>
+                            <option value="2">Étage 2</option>
+                            <option value="3">Étage 3</option>
+                            <option value="4">Étage 4</option>
+                        </select>
+                    </div>
+                    <div class="control-card">
+                        <div class="control-label">Mode ESP32</div>
+                        <select id="espMode">
+                            <option value="normal">Mode Normal</option>
+                            <option value="debug">Mode Debug</option>
+                            <option value="sleep">Mode Veille</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Timestamp -->
+                <div class="timestamp">
+                    <div class="timestamp-label">Dernière mise à jour</div>
+                    <div class="timestamp-value" id="timestamp">--:--:--</div>
+                </div>
+
+                <!-- Sensors Grid -->
+                <div class="sensors-grid" id="sensorsGrid">
+                    <!-- Sensor cards will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Page 2.5: WiFi Selection -->
+            <div id="wifiPage" class="dashboard-page" style="display: none;">
+                <div class="wifi-section">
+                    <h3 class="section-title">
+                        📡 Configuration WiFi
+                    </h3>
+                    <div class="wifi-grid" id="wifiGrid">
+                        <!-- WiFi cards will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Commands -->
+            <div id="commandsPage" class="dashboard-page" style="display: none;">
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-icon">▶️</div>
+                        <h3 class="command-title">Démarrer Acquisition</h3>
+                        <p class="command-desc">Lancer l'acquisition de données</p>
+                        <button class="btn-command" onclick="executeCommand('start')">Démarrer</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">⏸️</div>
+                        <h3 class="command-title">Pause Acquisition</h3>
+                        <p class="command-desc">Mettre en pause temporairement</p>
+                        <button class="btn-command" onclick="executeCommand('pause')">Pause</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">⏹️</div>
+                        <h3 class="command-title">Arrêter Système</h3>
+                        <p class="command-desc">Arrêt complet du système</p>
+                        <button class="btn-command danger" onclick="executeCommand('stop')">Arrêter</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">🔄</div>
+                        <h3 class="command-title">Réinitialiser ESP32</h3>
+                        <p class="command-desc">Redémarrage du microcontrôleur</p>
+                        <button class="btn-command" onclick="executeCommand('reset')">Reset</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">📡</div>
+                        <h3 class="command-title">Test Connexion</h3>
+                        <p class="command-desc">Vérifier la communication RS-485</p>
+                        <button class="btn-command" onclick="executeCommand('test')">Tester</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">💾</div>
+                        <h3 class="command-title">Sauvegarder Config</h3>
+                        <p class="command-desc">Enregistrer la configuration</p>
+                        <button class="btn-command" onclick="executeCommand('save')">Sauvegarder</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">📊</div>
+                        <h3 class="command-title">Générer Rapport</h3>
+                        <p class="command-desc">Export des données mesurées</p>
+                        <button class="btn-command" onclick="executeCommand('report')">Générer</button>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="command-icon">🔧</div>
+                        <h3 class="command-title">Calibration</h3>
+                        <p class="command-desc">Calibrer les capteurs</p>
+                        <button class="btn-command" onclick="executeCommand('calibrate')">Calibrer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Controls -->
+            <div id="controlsPage" class="dashboard-page" style="display: none;">
+                <!-- Communication Settings -->
+                <div class="controls-section">
+                    <h3 class="section-title">⚡ Configuration RS-485</h3>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Communication Modbus RTU</h4>
+                            <p>Activer/Désactiver la communication</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Baudrate</h4>
+                            <p>Vitesse de communication (bits/s)</p>
+                        </div>
+                        <div class="slider-control">
+                            <input type="range" class="slider-input" min="9600" max="115200" step="9600" value="9600" id="baudrateSlider">
+                            <span class="slider-value"><span id="baudrateValue">9600</span> bps</span>
+                        </div>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>Adresse Modbus</label>
+                            <input type="number" value="1" min="1" max="247">
+                        </div>
+                        <div class="config-item">
+                            <label>Timeout (ms)</label>
+                            <input type="number" value="1000" min="100" max="5000" step="100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor Configuration -->
+                <div class="controls-section">
+                    <h3 class="section-title">📡 Configuration Capteurs</h3>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Auto-Refresh</h4>
+                            <p>Actualisation automatique des données</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="autoRefresh">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Intervalle de rafraîchissement</h4>
+                            <p>Fréquence de mise à jour (secondes)</p>
+                        </div>
+                        <div class="slider-control">
+                            <input type="range" class="slider-input" min="1" max="60" value="5" id="refreshSlider">
+                            <span class="slider-value"><span id="refreshValue">5</span> s</span>
+                        </div>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>Type de capteur</label>
+                            <select>
+                                <option>Débitmètre</option>
+                                <option>Température</option>
+                                <option>Pression</option>
+                                <option>Débit d'eau</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label>Unité de mesure</label>
+                            <select>
+                                <option>L/min</option>
+                                <option>m³/h</option>
+                                <option>GPM</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Settings -->
+                <div class="controls-section">
+                    <h3 class="section-title">🔔 Alertes et Notifications</h3>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Alertes sonores</h4>
+                            <p>Notifications audio en cas d'anomalie</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Email notifications</h4>
+                            <p>Envoi d'emails pour événements critiques</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>Seuil d'alerte bas (%)</label>
+                            <input type="number" value="20" min="0" max="100">
+                        </div>
+                        <div class="config-item">
+                            <label>Seuil d'alerte haut (%)</label>
+                            <input type="number" value="80" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Settings -->
+                <div class="controls-section">
+                    <h3 class="section-title">🖥️ Paramètres Système</h3>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Mode Debug ESP32</h4>
+                            <p>Afficher les logs détaillés</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <h4>Wi-Fi / Application PC</h4>
+                            <p>Mode de connexion actif</p>
+                        </div>
+                        <div class="slider-control">
+                            <select style="flex: 1;">
+                                <option>Wi-Fi</option>
+                                <option>Application PC (UART)</option>
+                                <option>Les deux</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            username: 'admin',
+            password: 'admin123',
+            currentFloor: 1,
+            selectedWifi: null,
+            connectedWifi: 'SFM-Industrial-Main',
+            sensors: [
+                { id: 1, name: 'Débitmètre 1', type: 'flow', unit: 'L/min', max: 100 },
+                { id: 2, name: 'Température 1', type: 'temp', unit: '°C', max: 100 },
+                { id: 3, name: 'Pression 1', type: 'pressure', unit: 'Bar', max: 10 },
+                { id: 4, name: 'Débit Eau', type: 'water', unit: 'm³/h', max: 50 },
+                { id: 5, name: 'Débitmètre 2', type: 'flow', unit: 'L/min', max: 100 },
+                { id: 6, name: 'Température 2', type: 'temp', unit: '°C', max: 100 }
+            ],
+            wifiNetworks: [
+                { ssid: 'SFM-Industrial-Main', security: 'WPA2', signal: 5, speed: '300 Mbps', channel: '6' },
+                { ssid: 'SFM-IoT-Sensors', security: 'WPA2-Enterprise', signal: 4, speed: '150 Mbps', channel: '11' },
+                { ssid: 'SFM-Guest-Network', security: 'WPA2', signal: 3, speed: '100 Mbps', channel: '1' },
+                { ssid: 'SFM-Backup-5G', security: 'WPA3', signal: 4, speed: '866 Mbps', channel: '36' },
+                { ssid: 'SFM-Production-Line', security: 'WPA2', signal: 5, speed: '300 Mbps', channel: '6' }
+            ]
+        };
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === config.username && password === config.password) {
+                document.getElementById('loginPage').classList.remove('active');
+                document.getElementById('dashboardPages').classList.add('active');
+                initDashboard();
+            } else {
+                alert('Identifiants incorrects !');
+            }
+        });
+
+        // Logout
+        function logout() {
+            document.getElementById('dashboardPages').classList.remove('active');
+            document.getElementById('loginPage').classList.add('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Initialize Dashboard
+        function initDashboard() {
+            updateSensors();
+            updateTimestamp();
+            renderWifiNetworks();
+            setInterval(updateSensors, 5000);
+            setInterval(updateTimestamp, 1000);
+            
+            // Slider updates
+            document.getElementById('baudrateSlider').addEventListener('input', function(e) {
+                document.getElementById('baudrateValue').textContent = e.target.value;
+            });
+            
+            document.getElementById('refreshSlider').addEventListener('input', function(e) {
+                document.getElementById('refreshValue').textContent = e.target.value;
+            });
+        }
+
+        // Render WiFi Networks
+        function renderWifiNetworks() {
+            const grid = document.getElementById('wifiGrid');
+            grid.innerHTML = '';
+            
+            config.wifiNetworks.forEach((wifi, index) => {
+                const isConnected = wifi.ssid === config.connectedWifi;
+                const isSelected = wifi.ssid === config.selectedWifi;
+                
+                const card = document.createElement('div');
+                card.className = `wifi-card ${isConnected ? 'connected' : ''} ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => selectWifi(wifi.ssid, index);
+                
+                let signalBars = '';
+                for (let i = 1; i <= 5; i++) {
+                    signalBars += `<div class="signal-bar ${i <= wifi.signal ? 'active' : ''}"></div>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="wifi-status ${isConnected ? 'connected' : 'available'}">
+                        ${isConnected ? 'Connecté' : 'Disponible'}
+                    </div>
+                    <div class="wifi-header">
+                        <div class="wifi-icon">📡</div>
+                        <div class="wifi-info">
+                            <h4>${wifi.ssid}</h4>
+                            <p>${wifi.security} • ${wifi.speed}</p>
+                        </div>
+                    </div>
+                    <div class="wifi-signal">${signalBars}</div>
+                    ${!isConnected ? `
+                        <div class="wifi-password" id="wifiPassword${index}" style="display: ${isSelected ? 'block' : 'none'};">
+                            <label style="font-size: 12px; color: var(--text-muted); margin-bottom: 5px; display: block;">Mot de passe</label>
+                            <input type="password" placeholder="Entrer le mot de passe" id="wifiPass${index}">
+                            <button class="btn-connect" onclick="connectWifi('${wifi.ssid}', ${index})">Se connecter</button>
+                        </div>
+                    ` : ''}
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Select WiFi Network
+        function selectWifi(ssid, index) {
+            if (ssid === config.connectedWifi) return;
+            
+            config.selectedWifi = ssid;
+            renderWifiNetworks();
+        }
+
+        // Connect to WiFi
+        function connectWifi(ssid, index) {
+            const password = document.getElementById(`wifiPass${index}`).value;
+            
+            if (!password) {
+                alert('Veuillez entrer un mot de passe');
+                return;
+            }
+            
+            // Simulate connection
+            config.connectedWifi = ssid;
+            config.selectedWifi = null;
+            alert(`Connexion réussie à ${ssid}`);
+            renderWifiNetworks();
+        }
+
+        // Update sensors
+        function updateSensors() {
+            const grid = document.getElementById('sensorsGrid');
+            grid.innerHTML = '';
+            
+            config.sensors.forEach(sensor => {
+                const value = (Math.random() * sensor.max).toFixed(2);
+                const percentage = (value / sensor.max * 100).toFixed(0);
+                
+                const card = document.createElement('div');
+                card.className = 'sensor-card';
+                card.innerHTML = `
+                    <div class="sensor-header">
+                        <span class="sensor-name">${sensor.name}</span>
+                        <span class="sensor-status"></span>
+                    </div>
+                    <div class="sensor-value">${value}</div>
+                    <div class="sensor-unit">${sensor.unit}</div>
+                    <div class="sensor-bar">
+                        <div class="sensor-bar-fill" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="sensor-info">
+                        <span>Min: 0 ${sensor.unit}</span>
+                        <span>Max: ${sensor.max} ${sensor.unit}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('fr-FR');
+            document.getElementById('timestamp').textContent = time;
+        }
+
+        // Update floor
+        function updateFloor() {
+            config.currentFloor = document.getElementById('floorSelect').value;
+            updateSensors();
+        }
+
+        // Show dashboard page
+        function showDashboardPage(page) {
+            // Update tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update pages
+            document.querySelectorAll('.dashboard-page').forEach(p => {
+                p.style.display = 'none';
+            });
+            
+            document.getElementById(page + 'Page').style.display = 'block';
+        }
+
+        // Execute command
+        function executeCommand(cmd) {
+            const messages = {
+                start: 'Acquisition démarrée avec succès',
+                pause: 'Acquisition mise en pause',
+                stop: 'Système arrêté',
+                reset: 'ESP32 réinitialisé',
+                test: 'Test de connexion: OK',
+                save: 'Configuration sauvegardée',
+                report: 'Rapport généré',
+                calibrate: 'Calibration en cours...'
+            };
+            
+            alert(messages[cmd] || 'Commande exécutée');
+        }
+    </script>
+</body>
+</html>
